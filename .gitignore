@@ -5,3 +5,4 @@ target
 .omx/
 .claude/
 .sisyphus/
+.DS_Store
