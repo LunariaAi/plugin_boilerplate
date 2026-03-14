@@ -1,0 +1,15 @@
+{
+  "name": "@lunaria/plugin-boilerplate",
+  "version": "0.1.0",
+  "description": "Boilerplate and examples for creating Lunaria plugins",
+  "license": "MIT",
+  "scripts": {
+    "validate": "bun run validate-manifests.js",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "prettier": "^3.4.0",
+    "eslint-config-prettier": "^9.1.0"
+  }
+}
