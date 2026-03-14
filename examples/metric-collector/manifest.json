@@ -1,0 +1,67 @@
+{
+  "id": "com.example.metric-collector",
+  "name": "Metric Collector Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Collects usage analytics: token counts, tool frequency, session duration",
+  "main": "index.js",
+  "permissions": ["filesystem"],
+  "activationEvents": [
+    "SessionStart",
+    "SessionEnd",
+    "UserPromptSubmit",
+    "PostToolUse",
+    "AutopilotStoryComplete",
+    "TaskCompleted"
+  ],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    },
+    {
+      "event": "SessionEnd",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    },
+    {
+      "event": "UserPromptSubmit",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    },
+    {
+      "event": "PostToolUse",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    },
+    {
+      "event": "AutopilotStoryComplete",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    },
+    {
+      "event": "TaskCompleted",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/metric-collector/index.js",
+        "outputFile": "/tmp/lunaria-metrics.json"
+      }
+    }
+  ]
+}

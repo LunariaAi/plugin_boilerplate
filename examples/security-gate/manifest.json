@@ -1,0 +1,40 @@
+{
+  "id": "com.example.security-gate",
+  "name": "Security Gate Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Enforces security policies by controlling tool use and permission grants",
+  "main": "index.js",
+  "permissions": ["security"],
+  "activationEvents": [
+    "PreToolUse",
+    "PermissionRequest",
+    "PostToolUseFailure"
+  ],
+  "hooks": [
+    {
+      "event": "PreToolUse",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/security-gate/index.js",
+        "blockedTools": ["rm", "curl", "wget"],
+        "allowedPaths": ["/tmp", "/home"]
+      }
+    },
+    {
+      "event": "PermissionRequest",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/security-gate/index.js",
+        "requireVerification": true
+      }
+    },
+    {
+      "event": "PostToolUseFailure",
+      "handlerType": "command",
+      "config": {
+        "command": "bun run /path/to/security-gate/index.js"
+      }
+    }
+  ]
+}
