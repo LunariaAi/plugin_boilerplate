@@ -1,0 +1,45 @@
+{
+  "id": "com.example.command-handler",
+  "name": "Command Handler Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Runs shell commands on session lifecycle events",
+  "main": "index.js",
+  "permissions": [],
+  "activationEvents": [
+    "SessionStart",
+    "SessionEnd",
+    "Stop",
+    "ErrorUnhandled"
+  ],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "handlerType": "command",
+      "config": {
+        "command": "echo 'Session started: $LUNARIA_SESSION_ID'"
+      }
+    },
+    {
+      "event": "SessionEnd",
+      "handlerType": "command",
+      "config": {
+        "command": "echo 'Session ended'"
+      }
+    },
+    {
+      "event": "Stop",
+      "handlerType": "command",
+      "config": {
+        "command": "echo 'Agent stopped'"
+      }
+    },
+    {
+      "event": "ErrorUnhandled",
+      "handlerType": "command",
+      "config": {
+        "command": "echo 'Unhandled error occurred' >&2"
+      }
+    }
+  ]
+}

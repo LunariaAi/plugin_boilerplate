@@ -1,0 +1,51 @@
+{
+  "id": "com.example.http-webhook",
+  "name": "HTTP Webhook Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Sends HTTP POST webhooks to external services on session events",
+  "main": "index.js",
+  "permissions": ["network"],
+  "activationEvents": [
+    "SessionStart",
+    "UserPromptSubmit",
+    "ErrorUnhandled"
+  ],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/lunaria/session-start",
+        "headers": {
+          "Authorization": "Bearer YOUR_TOKEN",
+          "X-Source": "lunaria-plugin"
+        },
+        "retries": 3
+      }
+    },
+    {
+      "event": "UserPromptSubmit",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/lunaria/prompt",
+        "headers": {
+          "Authorization": "Bearer YOUR_TOKEN"
+        },
+        "retries": 1
+      }
+    },
+    {
+      "event": "ErrorUnhandled",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/lunaria/error",
+        "headers": {
+          "Authorization": "Bearer YOUR_TOKEN",
+          "X-Severity": "error"
+        },
+        "retries": 3
+      }
+    }
+  ]
+}

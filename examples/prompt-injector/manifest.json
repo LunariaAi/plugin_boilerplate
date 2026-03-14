@@ -1,0 +1,29 @@
+{
+  "id": "com.example.prompt-injector",
+  "name": "Prompt Injector Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Injects additional context or instructions into session prompts",
+  "main": "index.js",
+  "permissions": [],
+  "activationEvents": [
+    "UserPromptSubmit",
+    "InstructionsLoaded"
+  ],
+  "hooks": [
+    {
+      "event": "UserPromptSubmit",
+      "handlerType": "prompt",
+      "config": {
+        "text": "Always respond in a concise and structured manner. Prefer bullet points for lists."
+      }
+    },
+    {
+      "event": "InstructionsLoaded",
+      "handlerType": "prompt",
+      "config": {
+        "text": "You are operating within a Lunaria session. Follow all project conventions."
+      }
+    }
+  ]
+}

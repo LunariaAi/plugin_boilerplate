@@ -1,0 +1,37 @@
+{
+  "id": "com.example.agent-plugin",
+  "name": "Agent Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Spawns a specialized agent when a subagent lifecycle event fires",
+  "main": "index.js",
+  "permissions": ["agents"],
+  "activationEvents": [
+    "SubagentStart",
+    "SubagentStop",
+    "TaskCompleted"
+  ],
+  "hooks": [
+    {
+      "event": "SubagentStart",
+      "handlerType": "agent",
+      "config": {
+        "agentType": "monitor"
+      }
+    },
+    {
+      "event": "SubagentStop",
+      "handlerType": "agent",
+      "config": {
+        "agentType": "cleanup"
+      }
+    },
+    {
+      "event": "TaskCompleted",
+      "handlerType": "agent",
+      "config": {
+        "agentType": "verifier"
+      }
+    }
+  ]
+}
