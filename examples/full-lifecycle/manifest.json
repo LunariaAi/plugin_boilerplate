@@ -1,0 +1,89 @@
+{
+  "id": "com.example.full-lifecycle",
+  "name": "Full Lifecycle Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Demonstrates all lifecycle phases: install, activate, execute, health check, deactivate, uninstall",
+  "main": "index.js",
+  "permissions": ["filesystem", "network"],
+  "activationEvents": [
+    "SessionStart",
+    "SessionEnd",
+    "UserPromptSubmit",
+    "PreToolUse",
+    "PostToolUse",
+    "SubagentStart",
+    "SubagentStop",
+    "Stop",
+    "TaskCompleted",
+    "ErrorUnhandled",
+    "ProviderSwitch",
+    "ConfigChange"
+  ],
+  "divisionAffinity": ["*"],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "SessionEnd",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "UserPromptSubmit",
+      "handlerType": "prompt",
+      "config": { "text": "You are operating within a monitored session." }
+    },
+    {
+      "event": "PreToolUse",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "PostToolUse",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "SubagentStart",
+      "handlerType": "agent",
+      "config": { "agentType": "monitor" }
+    },
+    {
+      "event": "SubagentStop",
+      "handlerType": "agent",
+      "config": { "agentType": "cleanup" }
+    },
+    {
+      "event": "Stop",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "TaskCompleted",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/task-complete",
+        "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+      }
+    },
+    {
+      "event": "ErrorUnhandled",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "ProviderSwitch",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    },
+    {
+      "event": "ConfigChange",
+      "handlerType": "command",
+      "config": { "command": "bun run /path/to/full-lifecycle/index.js" }
+    }
+  ]
+}

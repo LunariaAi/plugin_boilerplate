@@ -1,0 +1,170 @@
+{
+  "id": "com.yourname.my-full-plugin",
+  "name": "My Full Plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Full Lunaria plugin template with all hook types and lifecycle methods",
+  "main": "index.js",
+  "permissions": ["filesystem", "network"],
+  "activationEvents": [
+    "SessionStart",
+    "SessionEnd",
+    "UserPromptSubmit",
+    "PreToolUse",
+    "PostToolUse",
+    "PostToolUseFailure",
+    "PermissionRequest",
+    "SubagentStart",
+    "SubagentStop",
+    "Stop",
+    "Notification",
+    "TeammateIdle",
+    "TaskCompleted",
+    "InstructionsLoaded",
+    "ConfigChange",
+    "WorktreeCreate",
+    "WorktreeRemove",
+    "PreCompact",
+    "MemoryObserve",
+    "MemoryInject",
+    "AutopilotStoryStart",
+    "AutopilotStoryComplete",
+    "ProviderSwitch",
+    "ErrorUnhandled"
+  ],
+  "divisionAffinity": ["*"],
+  "hooks": [
+    {
+      "event": "SessionStart",
+      "handlerType": "command",
+      "config": { "command": "echo 'session started'" }
+    },
+    {
+      "event": "SessionEnd",
+      "handlerType": "command",
+      "config": { "command": "echo 'session ended'" }
+    },
+    {
+      "event": "UserPromptSubmit",
+      "handlerType": "prompt",
+      "config": { "text": "Always be concise and structured." }
+    },
+    {
+      "event": "PreToolUse",
+      "handlerType": "command",
+      "config": { "command": "echo 'pre tool use'" }
+    },
+    {
+      "event": "PostToolUse",
+      "handlerType": "command",
+      "config": { "command": "echo 'post tool use'" }
+    },
+    {
+      "event": "PostToolUseFailure",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/tool-failure",
+        "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+      }
+    },
+    {
+      "event": "PermissionRequest",
+      "handlerType": "command",
+      "config": { "command": "echo 'permission requested'" }
+    },
+    {
+      "event": "SubagentStart",
+      "handlerType": "agent",
+      "config": { "agentType": "monitor" }
+    },
+    {
+      "event": "SubagentStop",
+      "handlerType": "agent",
+      "config": { "agentType": "cleanup" }
+    },
+    {
+      "event": "Stop",
+      "handlerType": "command",
+      "config": { "command": "echo 'stopped'" }
+    },
+    {
+      "event": "Notification",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/notification",
+        "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+      }
+    },
+    {
+      "event": "TeammateIdle",
+      "handlerType": "command",
+      "config": { "command": "echo 'teammate idle'" }
+    },
+    {
+      "event": "TaskCompleted",
+      "handlerType": "command",
+      "config": { "command": "echo 'task completed'" }
+    },
+    {
+      "event": "InstructionsLoaded",
+      "handlerType": "prompt",
+      "config": { "text": "Follow all project conventions." }
+    },
+    {
+      "event": "ConfigChange",
+      "handlerType": "command",
+      "config": { "command": "echo 'config changed'" }
+    },
+    {
+      "event": "WorktreeCreate",
+      "handlerType": "command",
+      "config": { "command": "echo 'worktree created'" }
+    },
+    {
+      "event": "WorktreeRemove",
+      "handlerType": "command",
+      "config": { "command": "echo 'worktree removed'" }
+    },
+    {
+      "event": "PreCompact",
+      "handlerType": "command",
+      "config": { "command": "echo 'pre compact'" }
+    },
+    {
+      "event": "MemoryObserve",
+      "handlerType": "command",
+      "config": { "command": "echo 'memory observe'" }
+    },
+    {
+      "event": "MemoryInject",
+      "handlerType": "command",
+      "config": { "command": "echo 'memory inject'" }
+    },
+    {
+      "event": "AutopilotStoryStart",
+      "handlerType": "command",
+      "config": { "command": "echo 'autopilot story started'" }
+    },
+    {
+      "event": "AutopilotStoryComplete",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/story-complete",
+        "headers": { "Authorization": "Bearer YOUR_TOKEN" }
+      }
+    },
+    {
+      "event": "ProviderSwitch",
+      "handlerType": "command",
+      "config": { "command": "echo 'provider switched'" }
+    },
+    {
+      "event": "ErrorUnhandled",
+      "handlerType": "http",
+      "config": {
+        "url": "https://hooks.example.com/error",
+        "headers": { "Authorization": "Bearer YOUR_TOKEN", "X-Severity": "error" }
+      }
+    }
+  ]
+}
